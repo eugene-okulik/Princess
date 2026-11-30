@@ -18,7 +18,7 @@ def is_new_block(line):
     if len(words) == 0:
         return False
     try:
-        datetime.strptime(words, "%Y-%m-%d")
+        datetime.strptime(words[0], "%Y-%m-%d")
         return True
     except ValueError:
         return False
@@ -59,7 +59,7 @@ for file_path in files_list:
                 }
 
             words = line.split()
-            current_time = words + " " + words
+            current_time = words[0] + ' ' + words[1]
             start_line = line_num
             current_lines = [line]
         else:
