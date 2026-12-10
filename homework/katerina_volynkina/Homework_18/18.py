@@ -35,16 +35,16 @@ def put_an_object():
         "data": {"color": "red", "size": "average"}
     }
     headers = {'Content-Type': 'application/json'}
-
+    response = requests.put(f'http://objapi.course.qa-practice.com/object/{object_id}',
+                            json=body,
+                            headers=headers)
     print(response.json())
 
 
 put_an_object()
 
 
-def patch_an_object():response = requests.put(f'http://objapi.course.qa-practice.com/object/{object_id}',
-                            json=body,
-                            headers=headers)
+def patch_an_object():
     object_id = post_a_new_object()
     body = {
         "name": "Petya"
