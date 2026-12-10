@@ -1,7 +1,6 @@
 import requests
 
 
-
 def post_a_new_object():
     body = {
         "name": "Kolya",
@@ -36,24 +35,24 @@ def put_an_object():
         "data": {"color": "red", "size": "average"}
     }
     headers = {'Content-Type': 'application/json'}
-    response = requests.put(f'http://objapi.course.qa-practice.com/object/{object_id}',
-                                json=body,
-                                headers=headers)
+
     print(response.json())
 
 
 put_an_object()
 
 
-def patch_an_object():
+def patch_an_object():response = requests.put(f'http://objapi.course.qa-practice.com/object/{object_id}',
+                            json=body,
+                            headers=headers)
     object_id = post_a_new_object()
     body = {
         "name": "Petya"
     }
     headers = {'Content-Type': 'application/json'}
     response = requests.patch(f'http://objapi.course.qa-practice.com/object/{object_id}',
-                                  json=body,
-                                  headers=headers)
+                              json=body,
+                              headers=headers)
     print(response.json())
 
 
@@ -64,5 +63,6 @@ def delete_an_object():
     object_id = post_a_new_object()
     response = requests.delete(f'http://objapi.course.qa-practice.com/object/{object_id}')
     print(response.status_code)
+
 
 delete_an_object()
