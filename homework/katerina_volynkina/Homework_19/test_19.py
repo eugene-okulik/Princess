@@ -2,7 +2,7 @@ import pytest
 import requests
 
 
-@pytest.fixture(scope ='session')
+@pytest.fixture(scope = 'session')
 def session():
     print('Start testing')
     yield
@@ -30,7 +30,6 @@ def post_a_new_object():
     response = requests.delete(f'http://objapi.course.qa-practice.com/object/{post_a_new_object}')
 
 
-
 @pytest.mark.critical
 @pytest.mark.parametrize('name, data',
                          [
@@ -39,8 +38,6 @@ def post_a_new_object():
                              ("Olya", {"color": "blue", "size": "large"}),
                          ]
                          )
-
-
 def test_post_an_object(name, data, session, condition):
     body = {
         "name": name,
