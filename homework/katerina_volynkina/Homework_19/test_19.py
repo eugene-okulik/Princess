@@ -2,7 +2,7 @@ import pytest
 import requests
 
 
-@pytest.fixture(scope = 'session')
+@pytest.fixture(scope='session')
 def session():
     print('Start testing')
     yield
